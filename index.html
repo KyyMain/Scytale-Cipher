@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Scytale Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="matrix" aria-hidden="true"></div>
+  <main class="console">
+    <header>
+      <h1>NEON SCYTALE LAB</h1>
+      <p>Transposition cipher pad — wrap the strip, read the columns, decode like the Spartans.</p>
+    </header>
+
+    <section class="intel">
+      <h2>scytale briefing</h2>
+      <ul>
+        <li>Write the message along the rod, one row per lap.</li>
+        <li>Read down the columns to ship the scrambled text.</li>
+        <li>Match circumference to recover the plaintext perfectly.</li>
+      </ul>
+    </section>
+
+    <section class="controls">
+      <label for="plaintext">message strip</label>
+      <textarea id="plaintext" rows="4" spellcheck="false" placeholder="Type or paste your secret message here..."></textarea>
+
+      <div class="settings-row">
+        <div class="wrap-group">
+          <label for="wraps">wrap circumference</label>
+          <input type="range" id="wraps" min="2" max="24" value="6">
+          <span id="wrapValue" class="value">06</span>
+        </div>
+
+        <fieldset class="options">
+          <legend>build options</legend>
+          <label class="checkbox">
+            <input type="checkbox" id="stripSpaces" checked>
+            <span>strip whitespace before wrapping</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="autoPad">
+            <span>auto pad when ciphering</span>
+          </label>
+          <label class="pad-char" for="padChar">pad char
+            <input type="text" id="padChar" value="X" maxlength="1" autocomplete="off">
+          </label>
+        </fieldset>
+
+        <div class="buttons">
+          <button id="encrypt" class="primary">cipher</button>
+          <button id="decrypt">decipher</button>
+          <button id="reset" class="ghost">reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="output">
+      <div class="status">
+        <span class="label">mode:</span>
+        <span id="mode">idle</span>
+        <button id="copy" class="ghost small" type="button">copy</button>
+      </div>
+      <pre id="ciphertext" class="glitch" aria-live="polite">output will appear here...</pre>
+    </section>
+
+    <section class="visualizer">
+      <div class="visualizer-head">
+        <h2>wrap visualizer</h2>
+        <span id="gridMeta">waiting for instructions...</span>
+      </div>
+      <div id="grid" class="grid" aria-live="polite" aria-label="Scytale wrap diagram">
+        <span class="placeholder">Cipher grid will render here after you run cipher or decipher.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    crafted for quick crypto demos · built with vanilla js
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
